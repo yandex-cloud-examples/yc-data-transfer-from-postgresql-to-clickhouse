@@ -29,18 +29,18 @@ resource "yandex_vpc_subnet" "mch_subnet-a" {
   v4_cidr_blocks = ["10.126.0.0/18"]
 }
 
-resource "yandex_vpc_subnet" "mch_subnet-b" {
-  description    = "Subnet in ru-central1-b availability zone for ClickHouse"
-  name           = "mch_subnet-b"
-  zone           = "ru-central1-b"
-  network_id     = yandex_vpc_network.mch_network.id
-  v4_cidr_blocks = ["10.127.0.0/18"]
-}
-
 resource "yandex_vpc_subnet" "mch_subnet-d" {
   description    = "Subnet in ru-central1-d availability zone for ClickHouse"
   name           = "mch_subnet-d"
   zone           = "ru-central1-d"
+  network_id     = yandex_vpc_network.mch_network.id
+  v4_cidr_blocks = ["10.127.0.0/18"]
+}
+
+resource "yandex_vpc_subnet" "mch_subnet-f" {
+  description    = "Subnet in ru-central1-f availability zone for ClickHouse"
+  name           = "mch_subnet-f"
+  zone           = "ru-central1-f"
   network_id     = yandex_vpc_network.mch_network.id
   v4_cidr_blocks = ["10.128.0.0/18"]
 }
@@ -136,8 +136,8 @@ resource "yandex_mdb_clickhouse_cluster_v2" "mch-cluster" {
 
     "ch-host2" = {
       type             = "CLICKHOUSE"
-      zone             = "ru-central1-b"
-      subnet_id        = yandex_vpc_subnet.mch_subnet-b.id
+      zone             = "ru-central1-d"
+      subnet_id        = yandex_vpc_subnet.mch_subnet-d.id
       assign_public_ip = true # Required for connection from the Internet
       shard_name       = "shard1"
     }
@@ -150,14 +150,14 @@ resource "yandex_mdb_clickhouse_cluster_v2" "mch-cluster" {
 
     "zk-host2" = {
       type      = "ZOOKEEPER"
-      zone      = "ru-central1-b"
-      subnet_id = yandex_vpc_subnet.mch_subnet-b.id
+      zone      = "ru-central1-d"
+      subnet_id = yandex_vpc_subnet.mch_subnet-d.id
     }
 
     "zk-host3" = {
       type      = "ZOOKEEPER"
-      zone      = "ru-central1-d"
-      subnet_id = yandex_vpc_subnet.mch_subnet-d.id
+      zone      = "ru-central1-f"
+      subnet_id = yandex_vpc_subnet.mch_subnet-f.id
     }
   }
 
